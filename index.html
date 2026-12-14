@@ -1,16 +1,11 @@
 <!DOCTYPE html>
-<html lang="en"><head><<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TSVWB58B"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>">
+<html lang="en"><head><meta charset="utf-8">
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TSVWB58B');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>IRONHOUSE Fitness Club</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;600;800&display=swap">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark;--bg:#050505;--card:#111;--line:#262626;--tx:#f4f4f2;--mut:#a3a3a0;--ac:#ff5a1f;--ok:#c6ff3d;--warn:#ffc233;--bad:#ff4d4d}
-@media(prefers-color-scheme:light){:root:not([data-theme=dark]){color-scheme:dark}}
 html{scroll-behavior:smooth;scroll-padding-top:70px}
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--tx);font:400 16px/1.6 Manrope,system-ui,sans-serif}
@@ -80,8 +75,18 @@ footer{padding:40px 5vw;border-top:1px solid var(--line);color:var(--mut);text-a
 #toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ok);color:#000;font-weight:800;padding:10px 20px;border-radius:99px;opacity:0;pointer-events:none;transition:opacity .3s;z-index:50}#toast.on{opacity:1}
 .mini{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:8px;margin-bottom:8px}
 @media(max-width:600px){.mini{grid-template-columns:1fr 1fr}.fl{grid-template-columns:1fr}}
+/* WhatsApp banner: middle 30% of the screen */
+.wa{position:fixed;left:0;top:35vh;width:100%;height:30vh;z-index:30;display:flex;align-items:center;justify-content:center;gap:20px;background:#25d366;color:#000;font-weight:800;font-size:clamp(1.4rem,5vw,3rem)}
+.wa svg{width:2em;height:2em}
+.wa[hidden]{display:none}
 </style></head>
 <body><div id="app"></div><div id="toast"></div>
+
+<a id="wa" class="wa" target="_blank" rel="noopener">
+  <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+  <span>Chat on WhatsApp</span>
+</a>
+
 <script>
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN'),fd=t=>new Date(t).toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});
@@ -104,8 +109,10 @@ function stat(u){const s=mySubs(u)[0];if(!s)return{k:'None',d:0};const d=Math.ce
 const orig=p=>D.monthly*p.months,sv=p=>Math.max(0,orig(p)-p.price),pct=p=>Math.round(sv(p)/orig(p)*100);
 const EQ=['Treadmills','Exercise Bikes','Elliptical Machines','Chest Press','Lat Pulldown','Leg Press','Dumbbells & Barbells','Squat Racks','Cable Crossover','Weightlifting Benches','Wall Mirrors','Functional Training Area'];
 const TR=[['Rohan Mehta','Weight Training',9,'Builds strength with clean technique and steady progression.'],['Vikram Singh','Bodybuilding',12,'Stage-prep and hypertrophy programming for serious lifters.'],['Aman Verma','Strength & Conditioning',8,'Power, speed and athletic conditioning for all levels.'],['Neha Kumari','Weight Loss',7,'Sustainable fat-loss plans mixing strength and cardio.'],['Sanjay Rai','Personal Training',10,'One-to-one coaching built around your goals and schedule.']];
-const GL=['Heavy lifting floor','Cardio zone','Mirror wall','Functional area','Group sessions','Free weights','Cable station','Recovery corner'];
-function tile(k,l,cls=''){const i=D.img[k];return `<div class="tile ${cls}" style="--h:${(k.length*47+k.charCodeAt(k.length-1)*13)%40+10}">${i?`<img src="${i}" alt="${esc(l)}">`:'<span class="ph">🏋️</span>'}<b>${esc(l)}</b></div>`}
+const GL=['Bench press training','Deadlift session','Squat rack workout','Dumbbell curls','Treadmill running','Lat pulldown training','Cable crossover workout','Leg press session'];
+// Gallery photos: put these files in an "images" folder next to this file
+const PHOTOS={g0:'images/gym1.jpg',g1:'images/gym2.jpg',g2:'images/gym3.jpg',g3:'images/gym4.jpg',g4:'images/gym5.jpg',g5:'images/gym6.jpg',g6:'images/gym7.jpg',g7:'images/gym8.jpg'};
+function tile(k,l,cls=''){const i=D.img[k]||PHOTOS[k];return `<div class="tile ${cls}" style="--h:${(k.length*47+k.charCodeAt(k.length-1)*13)%40+10}"><span class="ph">🏋️</span>${i?`<img src="${i}" alt="${esc(l)}" onerror="this.remove()">`:''}<b>${esc(l)}</b></div>`}
 function nav(){const u=me();return `<nav><a class="logo" href="#home">${esc(D.c.name)}<i>.</i></a><div class="links"><a href="#about">About</a><a href="#equipment">Equipment</a><a href="#plans">Memberships</a><a href="#trainers">Trainers</a><a href="#gallery">Gallery</a>${u?`<a href="#${u.role==='admin'?'admin-panel':'dashboard'}">${u.role==='admin'?'Admin':'My account'}</a><a href="#" data-a="out">Log out</a>`:'<a href="#login">Log in</a><a class="btn sm" href="#signup">JOIN NOW</a>'}</div></nav>`}
 function planCard(p){const s=sv(p);return `<div class="glass plan ${p.hot?'hot':''}">${p.hot?'<span class="tag">BEST VALUE</span>':''}<h3>${esc(p.name)}</h3><small>${p.months} Months</small>
 ${s?`<div><span class="was">${inr(orig(p))}</span> <span class="save">${pct(p)}% OFF</span></div>`:''}<div class="price">${inr(p.price)}</div>${s?`<div class="save">You save ${inr(s)} vs. monthly pricing</div>`:''}
@@ -184,16 +191,17 @@ document.addEventListener('change',e=>{const k=e.target.dataset.img,f=e.target.f
 init();
 </script>
 
-<style>
-.wa{left:0;top:35vh;width:100%;height:30vh;transform:none;border-radius:0;justify-content:center;gap:20px;font-size:clamp(1.4rem,5vw,3rem)}
-.wa i,.wa svg{font-size:2em}
-</style>
 <script>
-GL.splice(0, GL.length, 'Bench press training', 'Deadlift session', 'Squat rack workout',
-  'Dumbbell curls', 'Treadmill running', 'Lat pulldown training',
-  'Cable crossover workout', 'Leg press session');
-route();
-
-const MY_NUMBER = ''; // type your 10-digit WhatsApp number between the quotes
-if (MY_NUMBER) document.getElementById('wa').href = 'https://wa.me/6285857881386;
+// WhatsApp number: country code + number, digits only
+const WA_NUMBER = '6285857881386';
+const wa = document.getElementById('wa');
+wa.href = 'https://wa.me/' + WA_NUMBER + '?text=' +
+  encodeURIComponent('Hi, I want to know about gym membership.');
+const showWa = () => wa.hidden =
+  !['', '#home', '#about', '#equipment', '#plans', '#trainers', '#gallery'].includes(location.hash);
+addEventListener('hashchange', showWa);
+showWa();
 </script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/js/fontawesome.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/js/brands.min.js"></script>
+</body></html>
